@@ -23,20 +23,53 @@
 </head>
 <body>
 
-<h1>Canticle — Privacy Policy</h1>
-<p class="sub">Last updated 5 December 2026</p>
+<!-- ===================================================================
+     Rewritten 8 December 2026. The version before this one opened with
+     "There are no accounts", which stopped being true on 18 October
+     2026, and listed three network calls where there are nine.
 
-<p class="lead"><strong>Canticle does not collect any personal data.</strong>
-There are no accounts, no analytics, no crash reporting, no advertising and no
-device identifiers. Nothing you do in the app is reported to us, because there
-is nothing on our side to report it to.</p>
+     Every fact here was read out of the code, not assumed: the calls in
+     Accounts.cs, Review.cs, Backends.cs and ChordVisionRequests.cs, the
+     fields in Submission.cs, the permissions in AndroidManifest.xml and
+     Info.plist, and the absence of any analytics package in
+     Tasbeha.App.csproj.
+
+     TWO THINGS DELIBERATELY NOT CLAIMED, because nobody has checked
+     them and a privacy policy is the wrong place to guess:
+       - that the password is stored only as a hash. Almost certainly
+         true; the backend is in another repository and was not read.
+       - the name of the other app that shares these accounts. Left out
+         on purpose: most people here have never heard it, which is the
+         same decision taken for the sign-in screen.
+
+     STILL OWED, and not something this file can fix: the Play listing
+     needs a Data deletion route, and there is no delete endpoint in the
+     app or the backend. The email route below is the weakest answer
+     Play accepts. See docs/OPEN_ITEMS.md.
+     ================================================================ -->
+
+<h1>Canticle &mdash; Privacy Policy</h1>
+<p class="sub">Last updated 8 December 2026</p>
+
+<p class="lead"><strong>Canticle works completely without an account, and
+collects nothing from you while you use it that way.</strong> There is no
+analytics, no advertising and no device identifier, and nothing you search
+for, open or present is reported to us.</p>
+
+<p class="lead">There is one exception, and it is deliberate: <strong>you can
+sign in</strong>. An account is needed only to offer your corrections to the
+shared song library, or to review somebody else's. If you never sign in, we
+hold nothing about you at all.</p>
 
 <h2>What the app sends over the network</h2>
 
-<p>Canticle makes three kinds of network request, and no others.</p>
+<p>Nine kinds of request, and no others. The first three are how the app gets
+songs; the next four happen only if you have signed in; the last two only if
+you have entered your own API key.</p>
 
 <table>
   <tr><th>When</th><th>To where</th><th>Carrying</th></tr>
+
   <tr>
     <td>On first run, and when checking for an updated song library</td>
     <td>The song catalog address shown in Settings</td>
@@ -44,56 +77,168 @@ is nothing on our side to report it to.</p>
   </tr>
   <tr>
     <td>When you import a library from a link</td>
-    <td>The address you typed or pasted</td>
+    <td>The address you typed, pasted or chose</td>
     <td>Nothing but the request itself</td>
   </tr>
   <tr>
-    <td><strong>Only</strong> when you have saved your own translation API key
-        and press Translate</td>
-    <td>The translation provider whose key you supplied (Anthropic, Google or
-        Groq)</td>
+    <td>When you open the Bible page, and when you download a translation</td>
+    <td>The Bible storage address shown in Settings</td>
+    <td>Nothing but the request itself</td>
+  </tr>
+
+  <tr>
+    <td><strong>Only if you sign in:</strong> signing in, creating an account,
+        or asking for a password reset</td>
+    <td>The accounts service</td>
+    <td>Your email address and password. Creating an account also sends the
+        first and last name you type. A reset sends only your email address,
+        and the service emails you a six-digit code</td>
+  </tr>
+  <tr>
+    <td><strong>Only if you are signed in:</strong> staying signed in &mdash;
+        the app asks the service who you are and renews your sign-in</td>
+    <td>The accounts service</td>
+    <td>Your sign-in token. No password; it is not kept on the device</td>
+  </tr>
+  <tr>
+    <td><strong>Only if you are signed in:</strong> pressing Send on your
+        corrections</td>
+    <td>The accounts service</td>
+    <td>The corrections themselves, the account you are signed in as, and the
+        name your device calls itself &mdash; on many devices that is a name
+        somebody chose, like "Mary's phone"</td>
+  </tr>
+  <tr>
+    <td><strong>Only if you are a reviewer:</strong> listing and opening other
+        people's submissions, recording a decision, and &mdash; for a senior
+        administrator &mdash; granting somebody access by email address</td>
+    <td>The accounts service</td>
+    <td>Your sign-in token, and the email address you type when granting
+        access. You <em>receive</em> the submitter's email address and device
+        name, because you have to know whose work you are accepting</td>
+  </tr>
+
+  <tr>
+    <td><strong>Only with your own key:</strong> pressing Translate</td>
+    <td>The provider whose key you supplied (Anthropic, Google, Groq or
+        OpenAI)</td>
     <td>The lyrics of the one song you are translating, and your key, as the
         request's authentication header</td>
   </tr>
+  <tr>
+    <td><strong>Only with your own key:</strong> choosing a picture of a chord
+        sheet and pressing Read the chords</td>
+    <td>The same provider</td>
+    <td>That one picture, and your key, as the request's authentication
+        header</td>
+  </tr>
 </table>
 
-<p>That third row is the only one that sends anything at all. It happens only
-on a deliberate press, and it cannot happen until you have entered your own
-API key. If you never enter a key, the button does nothing and no lyrics ever
-leave your device. On a library with no second language, the button is not
-shown at all.</p>
+<p>The last two go to a provider under <em>your own</em> account, and their
+privacy policy and terms govern what they do with it. We are not a party to it
+and we never see it. Neither can happen until you have entered your own API
+key; without one, the buttons do nothing and nothing leaves your device.</p>
 
-<p>When you do use it, your request goes to that provider under your own
-account, and their privacy policy and terms govern what they do with it. We
-are not a party to it and we never see it.</p>
+<h2>If you sign in</h2>
+
+<p>Signing in is optional. It exists so that corrections to the chords and
+lyrics can be offered by one person and checked by another before they reach
+everybody.</p>
+
+<ul>
+  <li><strong>What is held:</strong> your email address, your first and last
+      name, your password, and whether you are allowed to review.</li>
+  <li><strong>What is held when you send corrections:</strong> the
+      corrections, the date, your email address, and your device's own name.
+      A reviewer sees all of it.</li>
+  <li><strong>What is not held:</strong> no record of what you searched for,
+      opened or presented; no location; no contacts; no photos; no
+      advertising identifier.</li>
+</ul>
+
+<p>The account is the same one used by our other app. If you already have one
+there, it works here, and a password changed in either place changes in both.
+Being an administrator in that app gives you nothing here: permission to
+review Canticle submissions is granted separately, and only by a Canticle
+senior administrator.</p>
+
+<p>The accounts service runs on Microsoft Azure, in the West Europe region,
+and is reached over HTTPS. Your sign-in is held on your device as a token in
+the operating system's own secure store. Your password is not kept on the
+device at all.</p>
+
+<h2>Deleting your account</h2>
+
+<p>Email <a href="mailto:haddadrami@yahoo.com">haddadrami@yahoo.com</a> from
+the address you signed up with, and the account and everything sent from it
+will be deleted. You can also do it from inside the app: <strong>Account
+&rarr; Delete my account</strong> writes the same email for you. Signing
+out, by itself, only removes the token from your device.</p>
+
+<p><a href="delete-account.html">What exactly gets deleted, and how
+long it takes.</a></p>
+
+<h2>Faults the app writes down</h2>
+
+<p>When something goes wrong, Canticle records it <em>on your device</em> so
+that you can read it in Settings and send it to us if you choose. API keys and
+web addresses are stripped out before anything is written. Nothing is sent
+automatically, there is no crash-reporting service, and clearing the record
+removes it.</p>
+
+<h2>The camera, and the code on the operator's screen</h2>
+
+<p>To follow another device's slides you can scan a code shown on its screen.
+On Android that scan is done by Google's own code scanner inside Google Play
+Services &mdash; which is why Canticle itself asks for no camera permission at
+all &mdash; and Play Services may download that component from Google the
+first time it is used. The picture is handled by that component and is not
+sent anywhere by us. On iOS the app asks for camera access, and the frames are
+read on the device and discarded.</p>
+
+<h2>Your local network</h2>
+
+<p>Presenting uses the network inside your building and nothing outside it.
+Canticle can show slides on another screen by serving them from your own
+device, follow slides being shown by another device, control ProPresenter on
+your presentation computer, and send slides to a Chromecast. None of that
+reaches the internet, and none of it is reported to us. While it is running,
+Android shows a notification, because a presentation that can be silently
+killed to save battery is worse than one you can see is running.</p>
 
 <h2>What is kept on your device</h2>
 
 <ul>
-  <li>The song libraries you have downloaded or imported.</li>
+  <li>The song libraries you have downloaded or imported, and your own edits
+      to them.</li>
   <li>Your chosen presentation template and app settings.</li>
   <li>Any translation API keys you have entered.</li>
+  <li>Your sign-in token, if you are signed in.</li>
+  <li>Any fault the app has written down.</li>
 </ul>
 
-<p>API keys are held in the operating system's own secure store — the Android
-Keystore, or the Keychain on iOS. They are never displayed again after you
-save them, never written to logs, and never sent anywhere except as the
-authentication header of a request you asked for.</p>
+<p>API keys and the sign-in token are held in the operating system's own
+secure store &mdash; the Android Keystore, or the Keychain on iOS. Keys are
+never displayed again after you save them, never written to logs, and never
+sent anywhere except as the authentication header of a request you asked
+for.</p>
 
-<p>All of this lives only on your device. Uninstalling the app removes it. We
-hold no copy and have no way to retrieve it.</p>
+<p>Everything else lives only on your device. Uninstalling the app removes it.
+Your corrections stay on your device whether or not anybody accepts them.</p>
 
 <h2>What is never collected</h2>
 
-<p>Your name, email address, location, contacts, photos, device or advertising
-identifiers, and any record of what you searched for, opened or presented.
-None of it is collected, stored, shared or sold, and none of it is used for
-tracking across apps or websites.</p>
+<p>Your location, contacts, photos, device or advertising identifiers, and any
+record of what you searched for, opened or presented. None of it is collected,
+stored, shared or sold, and none of it is used for tracking across apps or
+websites. If you never sign in, that list also includes your name and your
+email address.</p>
 
 <h2>Children</h2>
 
 <p>Canticle is a tool for preparing worship presentations. It is not directed
-at children and collects nothing from anyone, including children.</p>
+at children. An account can be created by anybody who can receive email, and
+nothing about an account holder is collected beyond what is listed above.</p>
 
 <h2>Song lyrics and copyright</h2>
 
@@ -106,16 +251,15 @@ your behalf.</p>
 
 <h2>Changes</h2>
 
-<p>If this policy changes, the date at the top changes with it. Because the app
-collects nothing, any change would be about what the app does, not about what
-we do with information we hold — we hold none.</p>
+<p>If this policy changes, the date at the top changes with it.</p>
 
 <h2>Contact</h2>
 
-<p>Questions about this policy: <a href="mailto:haddadrami@yahoo.com">haddadrami@yahoo.com</a></p>
+<p>Questions about this policy, or a request to delete an account:
+<a href="mailto:haddadrami@yahoo.com">haddadrami@yahoo.com</a></p>
 
 <footer>
-Canticle · com.canticle.songs
+Canticle &middot; com.canticle.songs
 </footer>
 
 </body>
